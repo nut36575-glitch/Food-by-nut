@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เว็บสุ่มอาหารตามสั่งไทย 🍛</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap');
+
+    body {
+      font-family: "Kanit", sans-serif;
+      background: linear-gradient(135deg, #fff8e7, #ffe0b2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #e65100;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px #ffd180;
+      z-index: 2;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      padding: 40px;
+      text-align: center;
+      width: 400px;
+      transition: all 0.3s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    #food {
+      font-size: 2rem;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 12px;
+      background: #fff3e0;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+      color: #5d4037;
+      min-height: 60px;
+      transition: transform 0.3s;
+    }
+
+    button {
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ff8a65, #ff7043);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff7043, #f4511e);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #795548;
+      opacity: 0.8;
+      z-index: 2;
+    }
+
+    @keyframes spin {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; color: #ff5722; }
+      100% { transform: scale(1); opacity: 1; color: #5d4037; }
+    }
+
+    .spinning {
+      animation: spin 0.1s linear infinite;
+    }
+
+    /* ✅ รูปอาหารหลายๆ รูปตกแต่งรอบหน้า */
+    .decor {
+      position: absolute;
+      width: 100px;
+      opacity: 0.9;
+      animation: float 5s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .decor1 { top: 40px; left: 50px; animation-delay: 0s; }
+    .decor2 { top: 100px; right: 60px; animation-delay: 1s; }
+    .decor3 { bottom: 80px; left: 100px; animation-delay: 2s; }
+    .decor4 { bottom: 60px; right: 120px; animation-delay: 3s; }
+    .decor5 { top: 200px; left: 200px; animation-delay: 1.5s; }
+    .decor6 { bottom: 150px; right: 250px; animation-delay: 0.5s; }
+
+    /* ✅ เพิ่มเอฟเฟกต์หมุนเบาๆ ให้รูปบางอัน */
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .rotate {
+      animation: rotate 10s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍽️ สุ่มอาหารตามสั่งไทย</h1>
+
+  <div class="container">
+    <div id="food">พร้อมยัง? กดปุ่มเพื่อสุ่มเมนู!</div>
+    <button onclick="randomFood()">🎲 สุ่มเมนูเลย!</button>
+  </div>
+
+  <footer>© สุ่มอาหารไทย by ณัฏฐ์</footer>
+
+  <!-- ✅ รูปตกแต่งรอบๆ หน้าจอ -->
+  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="decor decor1" alt="">
+  <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="decor decor2 rotate" alt="">
+  <img src="https://cdn-icons-png.flaticon.com/512/857/857681.png" class="decor decor3" alt="">
+  <img src="https://cdn-icons-png.flaticon.com/512/2718/2718224.png" class="decor decor4 rotate" alt="">
+  <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png" class="decor decor5" alt="">
+  <img src="https://cdn-icons-png.flaticon.com/512/706/706164.png" class="decor decor6" alt="">
+
+  <script>
+    const foods = [
+      "กระเพราหมูกรอบ", "กระเพราไก่ไข่ดาว", "กระเพราทะเล", "กระเพราหมูสับไข่ดาว",
+      "ข้าวผัดกุ้ง", "ข้าวผัดปู", "ข้าวผัดหมู", "ข้าวผัดแหนม", "ข้าวผัดน้ำพริกเผาทะเล",
+      "ข้าวไข่เจียวหมูสับ", "ข้าวไข่เจียวปู", "ข้าวไข่ดาวราดซอส", "ข้าวคะน้าหมูกรอบ",
+      "ข้าวคะน้าหมูน้ำมันหอย", "ข้าวผัดพริกแกงหมูกรอบ", "ข้าวผัดพริกแกงทะเล",
+      "ราดหน้าหมู", "ผัดซีอิ๊วหมู", "ผัดซีอิ๊วทะเล", "ข้าวหมูกระเทียม",
+      "ข้าวเนื้อกระเทียม", "ข้าวผัดพะแนงหมู", "ข้าวพะแนงไก่", "ผัดผงกะหรี่ทะเล",
+      "ข้าวผัดกะปิ", "ข้าวผัดปลาทู", "ข้าวไข่ข้นกุ้ง", "ข้าวหมูทอดกระเทียม",
+      "ข้าวปลาทอดน้ำปลา", "ข้าวยำไก่แซ่บ", "ส้มตำไทย", "ไก่ย่าง", "หมูปิ้ง",
+      "ผัดไทยกุ้งสด", "ก๋วยเตี๋ยวต้มยำ", "เย็นตาโฟ", "บะหมี่เป็ดย่าง", "ข้าวมันไก่ทอด",
+      "ข้าวขาหมู", "ข้าวหน้าเป็ด", "ข้าวหมูแดงหมูกรอบ", "ข้าวราดผัดฉ่าทะเล",
+      "ข้าวราดผัดเผ็ดปลาดุกกรอบ", "ข้าวราดผัดเผ็ดหมู", "ข้าวผัดสับปะรด",
+      "ผัดมาม่าขี้เมา", "มาม่าต้มยำกุ้ง", "ข้าวแกงเขียวหวานไก่", "ข้าวมัสมั่นไก่",
+      "ข้าวไข่ข้นเบคอน", "ผัดผักบุ้งไฟแดง", "ข้าวไข่เจียวกุ้งสับ", "ข้าวผัดต้มยำกุ้ง",
+      "ข้าวราดผัดพริกหยวกไก่", "ข้าวหมูอบน้ำผึ้ง"
+    ];
+
+    function randomFood() {
+      const foodDiv = document.getElementById("food");
+      foodDiv.classList.add("spinning");
+
+      let counter = 0;
+      const spin = setInterval(() => {
+        const randomIndex = Math.floor(Math.random() * foods.length);
+        foodDiv.textContent = foods[randomIndex];
+        counter++;
+        if (counter > 20) {
+          clearInterval(spin);
+          foodDiv.classList.remove("spinning");
+          const finalIndex = Math.floor(Math.random() * foods.length);
+          foodDiv.textContent = "🍴 " + foods[finalIndex] + " 🍚";
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html>
+
